@@ -1,102 +1,84 @@
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  overflow: hidden;
-  background: #050505;
-  font-family: "Orbitron", sans-serif;
-  color: white;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+    overflow: hidden;
+    background: black;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
 }
 
-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+#canvas1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    filter: blur(0px); /* Clean sharp particles */
 }
 
 .ui-container {
-  position: relative;
-  z-index: 10;
-  margin-bottom: 50px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  opacity: 0;
-  animation: fadeIn 2s ease-out forwards 1s;
+    position: relative;
+    z-index: 10;
+    width: 80%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
 }
 
 .input-wrapper {
-  position: relative;
-  width: 300px;
+    position: relative;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05); /* slightly transparent */
+    border-radius: 30px;
+    padding: 5px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease;
 }
 
-input#textInput {
-  width: 100%;
-  padding: 15px 20px;
-  border: none;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  color: #fff;
-  font-family: "Orbitron", sans-serif;
-  font-size: 1.2rem;
-  letter-spacing: 2px;
-  text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  outline: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 0 20px rgba(0, 255, 255, 0.05);
+.input-wrapper:hover, .input-wrapper:focus-within {
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.5), inset 0 0 20px rgba(0, 255, 255, 0.2);
+    border-color: rgba(0, 255, 255, 0.5);
+    transform: scale(1.02);
 }
 
-input#textInput:focus {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(0, 255, 255, 0.5);
-  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
-  transform: scale(1.05);
+input {
+    width: 100%;
+    padding: 15px 25px;
+    font-size: 20px;
+    background: transparent;
+    border: none;
+    color: white;
+    text-align: center;
+    outline: none;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
-input#textInput::placeholder {
-  color: rgba(255, 255, 255, 0.3);
-  font-size: 1rem;
+input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
 }
 
 .glow-bar {
-  position: absolute;
-  bottom: 0;
-  left: 10%;
-  width: 80%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #00ffff, transparent);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0%;
+    height: 2px;
+    background: cyan;
+    box-shadow: 0 0 10px cyan, 0 0 20px cyan;
+    transition: width 0.5s ease;
 }
 
-input#textInput:focus + .glow-bar {
-  opacity: 1;
-}
-
-.hint {
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.3);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  pointer-events: none;
-}
-
-@keyframes fadeIn {
-  to {
-    opacity: 1;
-  }
+.input-wrapper:focus-within .glow-bar {
+    width: 80%;
 }
